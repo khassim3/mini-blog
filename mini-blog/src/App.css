@@ -1,0 +1,133 @@
+/* Styles globaux de l'application */
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Layout principal */
+.main-content {
+    flex: 1;
+    min-height: calc(100vh - 140px); /* Hauteur totale moins header/footer */
+}
+
+/* Header spécifique */
+.header-gradient {
+    background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+}
+
+/* Footer spécifique */
+.footer-dark {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+}
+
+/* Page d'accueil */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Cartes d'article */
+.article-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #e5e7eb;
+}
+
+.article-card:hover {
+    transform: translateY(-4px);
+    border-color: #3b82f6;
+}
+
+.article-card-image {
+    background: linear-gradient(45deg, #f3f4f6, #e5e7eb);
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Formulaire d'article */
+.article-form-container {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+}
+
+/* Barre de recherche */
+.search-container {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Modale */
+.modal-backdrop {
+    backdrop-filter: blur(4px);
+}
+
+/* États de validation */
+.input-valid {
+    border-color: #10b981;
+    background-color: #f0fdf4;
+}
+
+.input-invalid {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+}
+
+/* Loading states */
+.loading-spinner {
+    border: 2px solid #f3f4f6;
+    border-top: 2px solid #3b82f6;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .article-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .modal-container {
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+    }
+}
+
+/* Dark mode support (optionnel) */
+@media (prefers-color-scheme: dark) {
+    .dark-mode-support {
+        @apply bg-gray-900 text-white;
+    }
+}
+
+/* Impression */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    .print-article {
+        background: white !important;
+        color: black !important;
+    }
+}
